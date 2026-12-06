@@ -1,0 +1,99 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 0,
+  "modules-left": ["hyprland/workspaces", "custom/spotify"],
+  "modules-center": ["group/local", "group/ktm"],
+  "modules-right": ["tray", "group/system"],
+
+  "group/local":  { "orientation": "horizontal", "modules": ["clock#local", "custom/wlocal"] },
+  "group/ktm":    { "orientation": "horizontal", "modules": ["clock#ktm", "custom/wktm"] },
+  "group/system": { "orientation": "horizontal", "modules": ["pulseaudio", "network", "backlight", "battery"] },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "persistent-workspaces": { "*": 5 },
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1"
+  },
+
+  "custom/logo": {
+    "format": "󰌽",
+    "tooltip": false,
+    "on-click": "pkill fuzzel || fuzzel"
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 45,
+    "separate-outputs": true
+  },
+  "cpu": { "format": "󰻠  {usage}%", "interval": 3 },
+  "memory": { "format": "󰘚  {percentage}%", "interval": 5 },
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "~/.config/hypr/scripts/powermenu.sh"
+  },
+
+  "custom/spotify": {
+    "exec": "~/.config/waybar/scripts/spotify.sh",
+    "restart-interval": 5,
+    "escape": true,
+    "tooltip": false,
+    "on-click": "playerctl -p spotify play-pause",
+    "on-scroll-up": "playerctl -p spotify next",
+    "on-scroll-down": "playerctl -p spotify previous"
+  },
+
+  "clock#local": {
+    "format": "󰥔  {:%I:%M %p}",
+    "format-alt": "󰥔  {:%b %d  %I:%M %p}",
+    "tooltip-format": "Hattiesburg: {:%A %d %B %Y}"
+  },
+  "custom/wlocal": {
+    "exec": "~/.config/waybar/scripts/weather.py 31.327 -89.290 f nws",
+    "return-type": "json",
+    "interval": 600
+  },
+  "clock#ktm": {
+    "timezone": "Asia/Kathmandu",
+    "format": "󰇧  KTM {:%I:%M %p}",
+    "format-alt": "󰇧  KTM {:%b %d  %I:%M %p}",
+    "tooltip-format": "Kathmandu: {:%A %d %B %Y}"
+  },
+  "custom/wktm": {
+    "exec": "~/.config/waybar/scripts/weather.py 27.717 85.324 c",
+    "return-type": "json",
+    "interval": 600
+  },
+
+  "tray": { "icon-size": 17, "spacing": 10 },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+    "format-muted": "󰝟 muted",
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤮",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
+    "on-click": "nm-connection-editor"
+  },
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl s 5%+",
+    "on-scroll-down": "brightnessctl s 5%-"
+  },
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "format-charging": "󰂄 {capacity}%"
+  }
+}
