@@ -9,7 +9,7 @@
 
   "group/local":  { "orientation": "horizontal", "modules": ["clock#local", "custom/wlocal"] },
   "group/ktm":    { "orientation": "horizontal", "modules": ["clock#ktm", "custom/wktm"] },
-  "group/system": { "orientation": "horizontal", "modules": ["pulseaudio", "network", "backlight", "battery"] },
+  "group/system": { "orientation": "horizontal", "modules": ["pulseaudio", "network", "bluetooth", "backlight", "battery"] },
 
   "hyprland/workspaces": {
     "format": "{name}",
@@ -83,6 +83,19 @@
     "format-disconnected": "󰤮",
     "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
     "on-click": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}  {status}",
+    "tooltip-format-connected": "{controller_alias}  {num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+    "on-click": "~/.config/waybar/scripts/bluetooth-menu.sh",
+    "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on"
   },
   "backlight": {
     "format": "{icon} {percent}%",

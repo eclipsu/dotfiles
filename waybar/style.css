@@ -35,8 +35,10 @@ window#waybar { background: rgba(0, 0, 0, 0.85); color: #d0d0d0; }
 
 /* ── right: tray + system pill ── */
 #tray { padding: 0 10px; }
-#pulseaudio, #network, #backlight, #battery { padding: 0 10px; color: #d0d0d0; }
+#pulseaudio, #network, #bluetooth, #backlight, #battery { padding: 0 10px; color: #d0d0d0; }
 #system { margin-right: 6px; }
+#bluetooth.off, #bluetooth.disabled { color: #5c5c5c; }
+#bluetooth.connected { color: #ffffff; }
 #battery.charging { color: #e0e0e0; }
 #battery.warning  { color: #ffffff; }
 #battery.critical { color: #000000; background: #e0e0e0; border-radius: 6px; }
