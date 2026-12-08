@@ -23,6 +23,7 @@ nmcli c modify <SSID> connection.permissions "" \
 
 ## Waybar Bluetooth
 
-`bluetooth` module in the system group. Left-click: rofi menu
-(`waybar/scripts/bluetooth-menu.sh`: connect/disconnect, scan, power).
-Right-click: toggle power.
+`bluetooth` module in the system group. Left-click: `blueman-manager`.
+Right-click: toggle power. `blueman-applet` runs in the tray (next to `nm-applet`)
+for a quick native connect menu, matching the Wi-Fi one. Requires `sudo apt install blueman`.
+The old rofi menu is still in `waybar/scripts/bluetooth-menu.sh`.
