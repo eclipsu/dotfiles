@@ -28,6 +28,7 @@
 - [🔋 Battery guard — warn, then sleep (never die)](#-battery-guard--warn-then-sleep-never-die)
 - [📶 Wi-Fi that survives sleep & reboot (rtw88)](#-wi-fi-that-survives-sleep--reboot-rtl8821ce--rtw88)
 - [🎧 Waybar Bluetooth](#-waybar-bluetooth)
+- [🎶 Spotify in the terminal (spotify_player)](#-spotify-in-the-terminal-spotify_player)
 
 ---
 
@@ -51,6 +52,8 @@ dotfiles/
 │   ├── UPower/UPower.conf
 │   ├── NetworkManager/conf.d/wifi-powersave-off.conf
 │   └── modprobe.d/rtw88-fix.conf
+├── spotify-player/           # 🎶 terminal Spotify: app.toml + "frost" theme
+├── cava/                      # visualizer (frost #88c0d0)
 ├── bspwm/ sxhkd/ polybar/     # legacy X11 setup
 ├── Wallpapers/
 └── docs/                      # screenshots + tutorials
@@ -213,6 +216,60 @@ nmcli c modify <SSID> connection.permissions "" \
 - **Right-click:** toggle power
 - `blueman-applet` runs in the tray next to `nm-applet` for a quick native connect menu (`sudo apt install blueman`)
 - The old rofi menu still lives in `waybar/scripts/bluetooth-menu.sh`
+
+---
+
+## 🎶 Spotify in the terminal (spotify_player)
+
+[`spotify_player`](https://github.com/aome510/spotify-player) with a **"frost"** theme that matches cava's
+`#88c0d0`: monochrome Nord greys, a frost accent, rounded borders, a thin line progress bar, Nerd Font icons,
+and no background so kitty's transparency still shows through.
+
+### 1. Install
+
+```sh
+sudo apt install libssl-dev libasound2-dev libdbus-1-dev libxcb-shape0-dev libxcb-xfixes0-dev
+cargo install spotify_player --locked
+```
+
+### 2. Make your own Spotify app (required)
+
+spotify_player needs a Client ID from an app **you own**. Borrowed IDs fail with
+`redirect_uri: Not matching configuration`, because you can't add your redirect URI to someone else's app.
+
+1. Open <https://developer.spotify.com/dashboard> and click **Create app**
+2. Fill in the name and description however you like
+3. **Redirect URI:** `http://127.0.0.1:8989/login`, exactly as written: `127.0.0.1` (not `localhost`), `http`, no trailing `/`
+4. Under **APIs used**, tick **Web API**, then **Save**
+5. Copy the **Client ID** from *Settings*
+
+### 3. Drop in the configs
+
+```sh
+mkdir -p ~/.config/spotify-player ~/.config/cava
+cp spotify-player/*.toml ~/.config/spotify-player/
+cp cava/config ~/.config/cava/config
+sed -i 's/YOUR_SPOTIFY_CLIENT_ID/<your client id>/' ~/.config/spotify-player/app.toml
+
+spotify_player authenticate   # log in with the account that owns the app
+spotify_player
+```
+
+New apps start in *development mode*: only the owner, plus anyone added under **User Management**, can log in.
+
+### Troubleshooting: it connects but there's no sound
+
+- **Check the log first:** press <kbd>g</kbd> <kbd>o</kbd> in the app, or read `~/.cache/spotify-player/*.log`
+- `audio key error … Service unavailable` followed by `Skipping to next track` means Spotify refused to give
+  librespot the track's decryption key. Integrated playback **requires Spotify Premium**. On Premium it's usually a
+  short outage on Spotify's side (look for API `503`s too) or stale credentials:
+  ```sh
+  rm ~/.cache/spotify-player/credentials.json
+  spotify_player authenticate
+  ```
+- If tracks *do* play but you hear nothing, check the routing with `wpctl status`. The stream is named
+  **ALSA plug-in [spotify_player]** and should point at your default sink (for example, Bluetooth headphones).
+- Press <kbd>D</kbd> to choose the `spotify-player` device if another Connect device is active.
 
 ---
 

@@ -1,0 +1,45 @@
+# spotify_player theme — "frost"
+# Matches cava (#88c0d0, Nord frost) and the monochrome Hyprland setup.
+# No background is set, so kitty's transparency/background image shows through.
+
+[[themes]]
+name = "frost"
+
+[themes.palette]
+foreground     = "#d8dee9"
+black          = "#3b4252"
+bright_black   = "#4c566a"
+white          = "#e5e9f0"
+bright_white   = "#eceff4"
+cyan           = "#88c0d0"   # cava accent
+bright_cyan    = "#8fbcbb"
+blue           = "#81a1c1"
+bright_blue    = "#5e81ac"
+red            = "#bf616a"
+bright_red     = "#d08770"
+green          = "#a3be8c"
+bright_green   = "#a3be8c"
+yellow         = "#ebcb8b"
+bright_yellow  = "#ebcb8b"
+magenta        = "#b48ead"
+bright_magenta = "#b48ead"
+
+[themes.component_style]
+block_title                    = { fg = "Cyan", modifiers = ["Bold"] }
+border                         = { fg = "BrightBlack" }
+playback_status                = { fg = "Cyan", modifiers = ["Bold"] }
+playback_track                 = { fg = "BrightWhite", modifiers = ["Bold"] }
+playback_artists               = { fg = "Cyan" }
+playback_album                 = { fg = "White", modifiers = ["Italic"] }
+playback_genres                = { fg = "BrightBlack", modifiers = ["Italic"] }
+playback_metadata              = { fg = "BrightBlack" }
+playback_progress_bar          = { fg = "Cyan" }
+playback_progress_bar_unfilled = { fg = "Black" }
+current_playing                = { fg = "Cyan", modifiers = ["Bold"] }
+page_desc                      = { fg = "Cyan", modifiers = ["Bold"] }
+playlist_desc                  = { fg = "BrightBlack", modifiers = ["Italic"] }
+table_header                   = { fg = "Blue", modifiers = ["Bold"] }
+selection                      = { fg = "BrightCyan", bg = "Black", modifiers = ["Bold"] }
+like                           = { fg = "Red" }
+lyrics_played                  = { fg = "BrightBlack" }
+lyrics_playing                 = { fg = "Cyan", modifiers = ["Bold"] }
