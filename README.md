@@ -42,6 +42,7 @@ dotfiles/
 │   └── scripts/
 │       ├── battery-guard.py   # 🔋 low-battery popup → suspend
 │       ├── nowplaying.py      # 🎵 Spotify card + cava visualizer
+│       ├── spotify-tui.sh     # 🎶 spotify_player + hidden official client
 │       ├── lock.sh            # gtklock / swaylock
 │       ├── powermenu.sh       # SUPER+Shift+E
 │       ├── keybinds.sh        # SUPER+/  cheat-sheet
@@ -221,15 +222,27 @@ nmcli c modify <SSID> connection.permissions "" \
 
 ## 🎶 Spotify in the terminal (spotify_player)
 
-[`spotify_player`](https://github.com/aome510/spotify-player) with a **"frost"** theme that matches cava's
+[`spotify_player`](https://github.com/aome510/spotify-player) as the UI, with a **"frost"** theme that matches cava's
 `#88c0d0`: monochrome Nord greys, a frost accent, rounded borders, a thin line progress bar, Nerd Font icons,
 and no background so kitty's transparency still shows through.
+
+> **Why the official app is involved:** spotify_player's built-in player (librespot) can't play audio on
+> newer accounts, Premium included. Spotify refuses its audio keys (`error audio key 0 1`), and Spotify has said
+> these devices are being phased out ([librespot#1649](https://github.com/librespot-org/librespot/issues/1649)).
+> So `enable_streaming = "Never"`: the **official client makes the sound**, tucked away on a special workspace,
+> and spotify_player **drives it over Spotify Connect**.
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> | Start the hidden official client, then open spotify_player in kitty (`hypr/scripts/spotify-tui.sh`) |
+| <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>M</kbd> | Peek at or hide the official app (`special:spotify`) |
 
 ### 1. Install
 
 ```sh
 sudo apt install libssl-dev libasound2-dev libdbus-1-dev libxcb-shape0-dev libxcb-xfixes0-dev
 cargo install spotify_player --locked
+sudo snap install spotify     # the official client, which plays the audio. Sign in once.
 ```
 
 ### 2. Make your own Spotify app (required)
@@ -260,16 +273,12 @@ New apps start in *development mode*: only the owner, plus anyone added under **
 ### Troubleshooting: it connects but there's no sound
 
 - **Check the log first:** press <kbd>g</kbd> <kbd>o</kbd> in the app, or read `~/.cache/spotify-player/*.log`
-- `audio key error … Service unavailable` followed by `Skipping to next track` means Spotify refused to give
-  librespot the track's decryption key. Integrated playback **requires Spotify Premium**. On Premium it's usually a
-  short outage on Spotify's side (look for API `503`s too) or stale credentials:
-  ```sh
-  rm ~/.cache/spotify-player/credentials.json
-  spotify_player authenticate
-  ```
-- If tracks *do* play but you hear nothing, check the routing with `wpctl status`. The stream is named
-  **ALSA plug-in [spotify_player]** and should point at your default sink (for example, Bluetooth headphones).
-- Press <kbd>D</kbd> to choose the `spotify-player` device if another Connect device is active.
+- `audio key error 0 1` / `Unable to load key` / `Skipping to next track` means spotify_player is trying to play
+  through librespot itself. Spotify blocks this, and **Premium, updates and deleting credentials don't help**.
+  Keep `enable_streaming = "Never"` and launch with <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>.
+- Nothing plays at all? Press <kbd>D</kbd> and pick your computer's name, which is the official client.
+  The `spotify-player` device only shows up if streaming is turned back on.
+- Check the routing with `wpctl status`. You should see a **Spotify** stream pointing at your default sink.
 
 ---
 
