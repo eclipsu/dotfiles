@@ -14,6 +14,7 @@ SUPER + 1..0           switch workspace
 SUPER + SHIFT + 1..0   send window to workspace
 SUPER + S              scratchpad
 SUPER + C              clipboard history
+SUPER + SHIFT + C      now playing + visualizer
 SUPER + E / B          files / browser
 SUPER + SHIFT + S      screenshot region → clipboard
 Print / SHIFT+Print    screenshot region / screen (saved)

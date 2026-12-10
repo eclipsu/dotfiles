@@ -24,6 +24,7 @@
 - [What's inside](#-whats-inside)
 - [Install](#-install)
 - [Keybinds](#️-keybinds)
+- [🎵 Now Playing card](#-now-playing-card)
 - [🔋 Battery guard — warn, then sleep (never die)](#-battery-guard--warn-then-sleep-never-die)
 - [📶 Wi-Fi that survives sleep & reboot (rtw88)](#-wi-fi-that-survives-sleep--reboot-rtl8821ce--rtw88)
 - [🎧 Waybar Bluetooth](#-waybar-bluetooth)
@@ -39,6 +40,7 @@ dotfiles/
 │   ├── hyprpaper.conf         # wallpaper
 │   └── scripts/
 │       ├── battery-guard.py   # 🔋 low-battery popup → suspend
+│       ├── nowplaying.py      # 🎵 Spotify card + cava visualizer
 │       ├── lock.sh            # gtklock / swaylock
 │       ├── powermenu.sh       # SUPER+Shift+E
 │       ├── keybinds.sh        # SUPER+/  cheat-sheet
@@ -51,7 +53,7 @@ dotfiles/
 │   └── modprobe.d/rtw88-fix.conf
 ├── bspwm/ sxhkd/ polybar/     # legacy X11 setup
 ├── Wallpapers/
-└── docs/                      # screenshots for this README
+└── docs/                      # screenshots + tutorials
 ```
 
 ## 🚀 Install
@@ -81,11 +83,31 @@ Then apply whichever `system/` fixes you want (sections below) and log back in.
 | <kbd>Super</kbd> + <kbd>Q</kbd> | Close window |
 | <kbd>Super</kbd> + <kbd>F</kbd> / <kbd>M</kbd> / <kbd>V</kbd> | Fullscreen / maximize / float |
 | <kbd>Super</kbd> + <kbd>C</kbd> | Clipboard history |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Now-playing card (Spotify) + cava visualizer |
 | <kbd>Super</kbd> + <kbd>Esc</kbd> | Lock |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> | Power menu |
 | <kbd>Super</kbd> + <kbd>/</kbd> | Show all keybinds |
 | <kbd>Print</kbd> / <kbd>Shift</kbd>+<kbd>Print</kbd> | Screenshot region / screen |
 | <kbd>Super</kbd> + <kbd>H J K L</kbd> | Move focus (add <kbd>Shift</kbd> to move window) |
+
+---
+
+## 🎵 Now Playing card
+
+**<kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>** toggles a floating 500×500 card with:
+- album art on a blurred-cover background
+- song, artist and album, plus a progress bar you can click to seek
+- prev / play-pause / next buttons
+- a live **cava** visualizer tinted to match the album colours
+
+It follows Spotify first, then any MPRIS player.
+
+```sh
+sudo apt install playerctl cava python3-gi python3-gi-cairo
+cp hypr/scripts/nowplaying.py ~/.config/hypr/scripts/
+```
+
+📖 **Full step-by-step tutorial:** [docs/nowplaying.md](docs/nowplaying.md)
 
 ---
 
