@@ -13,7 +13,7 @@
 
   "hyprland/workspaces": {
     "format": "{name}",
-    "persistent-workspaces": { "*": 5 },
+    "all-outputs": false,   // each bar shows only its own screen's workspaces (Hyprland decides which)
     "on-scroll-up": "hyprctl dispatch workspace e+1",
     "on-scroll-down": "hyprctl dispatch workspace e-1"
   },
