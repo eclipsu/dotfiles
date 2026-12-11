@@ -24,6 +24,7 @@
 - [What's inside](#-whats-inside)
 - [Install](#-install)
 - [Keybinds](#️-keybinds)
+- [🖱️ Shake to find the cursor](#️-shake-to-find-the-cursor)
 - [🎵 Now Playing card](#-now-playing-card)
 - [🔋 Battery guard — warn, then sleep (never die)](#-battery-guard--warn-then-sleep-never-die)
 - [📶 Wi-Fi that survives sleep & reboot (rtw88)](#-wi-fi-that-survives-sleep--reboot-rtl8821ce--rtw88)
@@ -42,6 +43,8 @@ dotfiles/
 │   └── scripts/
 │       ├── battery-guard.py   # 🔋 low-battery popup → suspend
 │       ├── nowplaying.py      # 🎵 Spotify card + cava visualizer
+│       ├── shake-cursor.py    # 🖱️ shake the mouse to make the cursor big
+│       ├── audio-switch.sh    # 🔊 SUPER+Shift+A cycle speaker / monitor
 │       ├── spotify-tui.sh     # 🎶 spotify_player + hidden official client
 │       ├── lock.sh            # gtklock / swaylock
 │       ├── powermenu.sh       # SUPER+Shift+E
@@ -88,11 +91,31 @@ Then apply whichever `system/` fixes you want (sections below) and log back in.
 | <kbd>Super</kbd> + <kbd>F</kbd> / <kbd>M</kbd> / <kbd>V</kbd> | Fullscreen / maximize / float |
 | <kbd>Super</kbd> + <kbd>C</kbd> | Clipboard history |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | Now-playing card (Spotify) + cava visualizer |
+| <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> | Switch audio output (laptop speaker ↔ monitor) |
 | <kbd>Super</kbd> + <kbd>Esc</kbd> | Lock |
 | <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> | Power menu |
 | <kbd>Super</kbd> + <kbd>/</kbd> | Show all keybinds |
 | <kbd>Print</kbd> / <kbd>Shift</kbd>+<kbd>Print</kbd> | Screenshot region / screen |
 | <kbd>Super</kbd> + <kbd>H J K L</kbd> | Move focus (add <kbd>Shift</kbd> to move window) |
+
+---
+
+## 🖱️ Shake to find the cursor
+
+Like macOS: shake the mouse quickly left and right and the cursor grows. It
+shrinks back as soon as you stop. Hyprland has no built-in option for this, so
+`hypr/scripts/shake-cursor.py` reads the cursor position over Hyprland's IPC
+socket and calls `setcursor` to animate the size (24 → 96 px and back).
+
+It starts with `exec-once` in `hyprland.conf`. To tune it, change the constants
+at the top of the script: `MIN_TRAVEL` / `MIN_REVERSALS` (how hard you must
+shake), `HOLD` (how long it stays big) and `STEPS` (sizes for the animation).
+
+## 🔊 Audio output switch
+
+<kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd> runs `hypr/scripts/audio-switch.sh`,
+which moves the default PipeWire output to the next sink (laptop speaker → HDMI
+monitor → …), unmutes it and shows a notification. Playing apps follow along.
 
 ---
 
