@@ -73,7 +73,9 @@
     "format": "{icon} {volume}%",
     "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
     "format-muted": "󰝟 muted",
-    "on-click": "pavucontrol",
+    "tooltip-format": "{desc}\nclick / Super+Shift+A: switch output · middle: mixer · right: mute",
+    "on-click": "~/.config/hypr/scripts/audio-switch.sh",
+    "on-click-middle": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "scroll-step": 5
   },

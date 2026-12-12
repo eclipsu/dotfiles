@@ -13,5 +13,8 @@ for i in "${!ids[@]}"; do
 done
 wpctl set-default "$next"
 wpctl set-mute "$next" 0
+# move already-playing streams (e.g. Spotify pinned to a sink) to the new output
+sink=$(wpctl inspect "$next" | grep -oP 'node.name = "\K[^"]+')
+for s in $(pactl list short sink-inputs | cut -f1); do pactl move-sink-input "$s" "$sink"; done
 name=$(wpctl inspect "$next" | grep -oP 'node.description = "\K[^"]+')
 notify-send -t 2000 "Audio output" "$name" 2>/dev/null
