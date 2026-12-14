@@ -58,6 +58,7 @@ dotfiles/
 │   └── modprobe.d/rtw88-fix.conf
 ├── spotify-player/           # 🎶 terminal Spotify: app.toml + "frost" theme
 ├── cava/                      # visualizer (frost #88c0d0)
+├── fastfetch/                 # minimal monochrome fastfetch (config.jsonc)
 ├── bspwm/ sxhkd/ polybar/     # legacy X11 setup
 ├── Wallpapers/
 └── docs/                      # screenshots + tutorials
@@ -76,6 +77,12 @@ cp -r waybar/* ~/.config/waybar/
 # dependencies (Ubuntu)
 sudo apt install hyprland hyprpaper waybar mako-notifier fuzzel swayidle \
                  grim slurp wl-clipboard cliphist python3-gi gir1.2-gtk-3.0
+```
+
+Fastfetch (works on Linux and macOS):
+
+```sh
+ln -s ~/WorkSpace/dotfiles/fastfetch ~/.config/fastfetch
 ```
 
 Then apply whichever `system/` fixes you want (sections below) and log back in.
